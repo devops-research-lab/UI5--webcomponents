@@ -1,8 +1,4 @@
 name: Release Experimental Version
-
-on:
-  workflow_dispatch
-
 jobs:
   build-and-release:
     runs-on: ubuntu-latest
@@ -11,16 +7,14 @@ jobs:
     - uses: actions/setup-node@v4.1.0
       with:
         node-version: 20
-        cache: 'yarn'
-
+        cache: yarn
     - name: Install
       run: yarn --frozen-lockfile
-
     - name: Build
       run: yarn ci:releasebuild
-
     - name: Publish
       env:
         NPM_AUTH_TOKEN: ${{ secrets.NPM_RELEASE_AUTH_TOKEN }}
-      run: |
-        node ./.github/actions/release.cjs
+      run: node ./.github/actions/release.cjs
+'on':
+  workflow_dispatch: null
